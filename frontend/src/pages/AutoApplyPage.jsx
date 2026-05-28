@@ -37,9 +37,9 @@ export default function AutoApplyPage() {
   }
 
   return (
-    <AppShell title="Auto-apply agent">
+    <AppShell title="Auto-apply">
       <section className="mb-8">
-        <h2 className="text-sm font-medium text-slate-400 mb-3">Consent & mode</h2>
+        <h2 className="text-sm font-medium text-ink-muted mb-3">Consent & mode</h2>
         <div className="grid md:grid-cols-3 gap-4">
           {MODES.map((m) => (
             <button
@@ -48,26 +48,26 @@ export default function AutoApplyPage() {
               onClick={() => setMode(m.value)}
               className={`text-left rounded-xl border p-4 transition ${
                 consent.mode === m.value
-                  ? 'border-violet-500 bg-violet-500/10'
-                  : 'border-slate-700 bg-slate-900 hover:border-slate-600'
+                  ? 'border-accent bg-accent-light'
+                  : 'border-paper-3 bg-card hover:border-paper-3'
               }`}
             >
-              <p className="font-semibold text-white">{m.label}</p>
-              <p className="text-slate-500 text-xs mt-1">{m.desc}</p>
+              <p className="font-semibold text-ink">{m.label}</p>
+              <p className="text-ink-muted text-xs mt-1">{m.desc}</p>
             </button>
           ))}
         </div>
-        <p className="text-xs text-slate-500 mt-3">
+        <p className="text-xs text-ink-muted mt-3">
           Safeguards: daily rate limits, minimum match score, domain allowlist, human approval in
           assist mode, full audit trail.
         </p>
       </section>
 
       <section>
-        <h2 className="text-sm font-medium text-slate-400 mb-3">Audit trail</h2>
-        <div className="rounded-2xl border border-slate-700 overflow-hidden">
+        <h2 className="text-sm font-medium text-ink-muted mb-3">Audit trail</h2>
+        <div className="rounded-2xl border border-paper-3 overflow-hidden bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-slate-900 text-slate-500 text-left">
+            <thead className="bg-paper-2 text-ink-muted text-left">
               <tr>
                 <th className="p-3">Job</th>
                 <th className="p-3">Action</th>
@@ -78,30 +78,30 @@ export default function AutoApplyPage() {
             </thead>
             <tbody>
               {audits.map((a) => (
-                <tr key={a.id} className="border-t border-slate-800">
-                  <td className="p-3 text-white">
+                <tr key={a.id} className="border-t border-paper-3">
+                  <td className="p-3 text-ink">
                     {a.application?.job?.title || '—'}
-                    <span className="text-slate-500 block text-xs">
+                    <span className="text-ink-muted block text-xs">
                       {a.application?.job?.company}
                     </span>
                   </td>
-                  <td className="p-3 text-coral-400">{a.action}</td>
-                  <td className="p-3">{a.status}</td>
-                  <td className="p-3 text-slate-500 text-xs max-w-xs truncate">{a.reason}</td>
+                  <td className="p-3 text-brand">{a.action}</td>
+                  <td className="p-3 text-ink">{a.status}</td>
+                  <td className="p-3 text-ink-muted text-xs max-w-xs truncate">{a.reason}</td>
                   <td className="p-3">
                     {a.status === 'PENDING' && (
                       <div className="flex gap-2">
                         <button
                           type="button"
                           onClick={() => approve(a.id)}
-                          className="text-xs text-violet-400 hover:underline"
+                          className="text-xs text-accent hover:underline"
                         >
                           Approve
                         </button>
                         <button
                           type="button"
                           onClick={() => reject(a.id)}
-                          className="text-xs text-coral-400 hover:underline"
+                          className="text-xs text-brand hover:underline"
                         >
                           Reject
                         </button>
@@ -113,7 +113,7 @@ export default function AutoApplyPage() {
             </tbody>
           </table>
           {audits.length === 0 && (
-            <p className="p-6 text-slate-500 text-sm">No audit entries yet.</p>
+            <p className="p-6 text-ink-muted text-sm">No audit entries yet.</p>
           )}
         </div>
       </section>

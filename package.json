@@ -1,0 +1,10 @@
+{
+  "name": "applyflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ApplyFlow job application copilot",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "smoke": "bash scripts/smoke-test.sh"
+  }
+}

@@ -5,12 +5,13 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import PipelinePage from './pages/PipelinePage.jsx';
 import ResumePage from './pages/ResumePage.jsx';
 import AutoApplyPage from './pages/AutoApplyPage.jsx';
+import DossierPage from './pages/DossierPage.jsx';
 
 function PrivateRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-violet-400">
+      <div className="min-h-screen flex items-center justify-center text-ink-muted bg-paper">
         Loading…
       </div>
     );
@@ -44,6 +45,14 @@ export default function App() {
         element={
           <PrivateRoute>
             <ResumePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/dossier"
+        element={
+          <PrivateRoute>
+            <DossierPage />
           </PrivateRoute>
         }
       />

@@ -10,7 +10,10 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.corsOrigin, credentials: true }));
+const corsOrigin = env.allowExtensionCors
+  ? [env.corsOrigin, /^chrome-extension:\/\/.*/]
+  : env.corsOrigin;
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(morgan(env.nodeEnv === 'development' ? 'dev' : 'combined'));
 app.use(express.json({ limit: '2mb' }));
 app.use(

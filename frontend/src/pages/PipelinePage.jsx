@@ -4,11 +4,11 @@ import PipelineCard from '../components/PipelineCard.jsx';
 import { api } from '../api/client.js';
 
 const COLUMNS = [
-  { key: 'WISHLIST', label: 'Wishlist', color: 'border-slate-600' },
-  { key: 'APPLIED', label: 'Applied', color: 'border-coral-500/40' },
-  { key: 'INTERVIEW', label: 'Interview', color: 'border-violet-500/40' },
-  { key: 'OFFER', label: 'Offer', color: 'border-emerald-500/40' },
-  { key: 'REJECTED', label: 'Rejected', color: 'border-slate-600' },
+  { key: 'WISHLIST', label: 'Wishlist', color: 'border-paper-3' },
+  { key: 'APPLIED', label: 'Applied', color: 'border-brand/30' },
+  { key: 'INTERVIEW', label: 'Interview', color: 'border-accent/30' },
+  { key: 'OFFER', label: 'Offer', color: 'border-emerald-400/40' },
+  { key: 'REJECTED', label: 'Rejected', color: 'border-paper-3' },
 ];
 
 export default function PipelinePage() {
@@ -51,11 +51,11 @@ export default function PipelinePage() {
         {COLUMNS.map((col) => (
           <div
             key={col.key}
-            className={`min-w-[220px] flex-1 rounded-2xl border-2 ${col.color} bg-slate-900/50 p-3`}
+            className={`min-w-[220px] flex-1 rounded-2xl border-2 ${col.color} bg-card/80 p-3`}
             onDragOver={(e) => e.preventDefault()}
             onDrop={() => handleDrop(col.key)}
           >
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-3 px-1">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted mb-3 px-1">
               {col.label} ({(pipeline[col.key] || []).length})
             </h2>
             <div className="space-y-3 min-h-[120px]">
@@ -70,23 +70,23 @@ export default function PipelinePage() {
       </div>
 
       {selected && (
-        <aside className="mt-6 rounded-2xl border border-violet-500/30 bg-slate-900 p-6 max-w-xl">
-          <h3 className="text-lg font-semibold text-white">
+        <aside className="mt-6 rounded-2xl border border-accent/20 bg-card p-6 max-w-xl">
+          <h3 className="font-serif text-lg font-semibold text-ink">
             {selected.job?.title} @ {selected.job?.company}
           </h3>
-          <p className="text-slate-400 text-sm mt-2 line-clamp-3">{selected.job?.description}</p>
+          <p className="text-ink-muted text-sm mt-2 line-clamp-3">{selected.job?.description}</p>
           <div className="flex flex-wrap gap-2 mt-4">
             <button
               type="button"
               onClick={handleGenerateCover}
-              className="px-3 py-1.5 rounded-lg bg-violet-600 text-white text-sm"
+              className="px-3 py-1.5 rounded-lg bg-accent text-white text-sm"
             >
               Draft cover letter
             </button>
             <button
               type="button"
               onClick={() => api.refreshMatch(selected.id).then(load)}
-              className="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 text-sm"
+              className="px-3 py-1.5 rounded-lg border border-paper-3 text-ink text-sm hover:bg-paper-2"
             >
               Refresh match
             </button>
@@ -98,7 +98,7 @@ export default function PipelinePage() {
                   load();
                 })
               }
-              className="px-3 py-1.5 rounded-lg border border-coral-500/50 text-coral-400 text-sm"
+              className="px-3 py-1.5 rounded-lg border border-brand/40 text-brand text-sm"
             >
               Queue auto-apply
             </button>

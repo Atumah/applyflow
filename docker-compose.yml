@@ -29,5 +29,57 @@ services:
       timeout: 3s
       retries: 5
 
+  backend:
+    build: ./backend
+    container_name: applyflow-api
+    restart: unless-stopped
+    ports:
+      - "4005:4005"
+    environment:
+      NODE_ENV: production
+      RUNNING_IN_DOCKER: "true"
+      PORT: 4005
+      DATABASE_URL: postgresql://applyflow_user:applyflow_password@postgres:5432/applyflow
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      CORS_ORIGIN: http://localhost:5176
+      OLLAMA_MODE: ${OLLAMA_MODE:-docker}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      ALLOW_EXTENSION_CORS: "true"
+      MATCHING_MOCK_MODE: ${MATCHING_MOCK_MODE:-true}
+    volumes:
+      - applyflow_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:4005/api
+    container_name: applyflow-web
+    restart: unless-stopped
+    ports:
+      - "5176:80"
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: applyflow-ollama
+    profiles:
+      - ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - applyflow_ollama_data:/root/.ollama
+
 volumes:
   applyflow_postgres_data:
+  applyflow_uploads:
+  applyflow_ollama_data:

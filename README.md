@@ -1,94 +1,81 @@
 # ApplyFlow
 
-Job application copilot for active job seekers. Modern dashboard UI with coral/violet accents and a card-based Kanban pipeline — distinct from HireDesk’s dark sidebar and ResolveDesk’s cream three-column inbox.
+Job application tracker with resume matching, dossier export, and a Chrome extension for on-page autofill and motivation letters. JavaScript full stack; local LLM via Ollama (no cloud API key).
 
-## What it does
+## Features
 
-- **Job tracker** — wishlist, applied, interview, offer, rejected (drag-and-drop pipeline)
-- **Resume manager** — primary profile with skills; cosine similarity match scoring vs job descriptions
-- **Cover letters** — draft generation from resume + job match terms
-- **Follow-up reminders** — priority-sorted queue
-- **Interview prep** — questions and notes per application
-- **Auto-apply agent** — assist/auto modes with consent, rate limits, domain rules, human approval, audit trail
+| Surface | What it does |
+|---------|----------------|
+| **Web** | Pipeline (wishlist → offer), resume profile, import jobs by URL or pasted text, dossier ZIP (CV + cover + motivation in PDF/DOCX), auto-apply rules and audit log |
+| **Extension** | Read the active tab, suggest form values, download a motivation PDF (unpacked install only) |
 
 ## Stack
 
-- Frontend: React 19, Vite, Tailwind CSS 4
-- Backend: Node.js, Express, Prisma, Redis (dashboard cache)
-- Database: PostgreSQL (Docker)
+- React 19, Vite, Tailwind CSS 4
+- Node.js, Express, Prisma, PostgreSQL, Redis
+- Ollama for cover/motivation text and field mapping (template fallback if Ollama is offline)
+
+## Quick start
+
+```bash
+npm run setup
+```
+
+| URL | Service |
+|-----|---------|
+| http://localhost:5176 | Web |
+| http://localhost:4005 | API |
+
+**Demo:** `alex@applyflow.demo` / `Password123!`
+
+### Ollama
+
+| `OLLAMA_MODE` | Use when |
+|---------------|----------|
+| `docker` | Default in Compose; Ollama runs in a container (`http://ollama:11434`) |
+| `host` | API on your machine or Compose API reaching the host (`http://localhost:11434` or `host.docker.internal`) |
+
+Ollama in Docker works but is slower. For daily use, install [Ollama](https://ollama.com) on your Mac/PC, set `OLLAMA_MODE=host`, and run `ollama pull llama3.2`.
+
+### Chrome extension (unpacked)
+
+1. `chrome://extensions` → Developer mode → **Load unpacked** → this repo’s `extension/` folder  
+2. Sign in on the web app; copy `applyflow_token` from DevTools → Application → Local Storage  
+3. Paste the token in the extension popup  
+4. On a job page: **Analyze** → **Fill form** / **Download motivation PDF**
+
+The web app **Install extension** button (every page) shows the folder path and steps.
+
+## Local dev (API on host)
+
+```bash
+docker compose up -d postgres redis
+
+cd backend && cp .env.example .env && npm install
+npx prisma db push && npm run db:seed && npm run dev
+
+cd frontend && npm install && npm run dev
+```
+
+## Smoke test
+
+```bash
+npm run smoke
+```
 
 ## Ports
 
-| Service    | Port  |
-|-----------|-------|
-| Web app   | 5176  |
-| API       | 4005  |
-| PostgreSQL| 5436  |
-| Redis     | 6383  |
+| Service | Port |
+|---------|------|
+| Web | 5176 |
+| API | 4005 |
+| PostgreSQL | 5436 |
+| Redis | 6383 |
+| Ollama | 11434 |
 
-## Setup
-
-**1. Databases**
-
-```bash
-cd ai-jobseeker-copilot
-docker compose up -d
-```
-
-**2. API**
+## Scripts
 
 ```bash
-cd backend
-cp .env.example .env
-npm install
-npx prisma generate
-npx prisma db push
-npm run db:seed
-npm run dev
+cd backend && npm test
+cd frontend && npm test
 ```
-
-API: http://localhost:4005
-
-**3. Web app**
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-App: http://localhost:5176
-
-## Demo login
-
-Password: `Password123!`
-
-| Email | Name |
-|-------|------|
-| alex@applyflow.demo | Alex Morgan |
-
-Reload sample data: `cd backend && npm run db:seed`
-
-Sample: 6 jobs across pipeline stages, primary resume, apply rules, assist-mode consent, pending audit.
-
-## Algorithms
-
-| Module | Purpose |
-|--------|---------|
-| `resumeMatch.js` | Cosine similarity resume ↔ job description |
-| `applyRules.js` | Constraint satisfaction for auto-apply rules |
-| `followUpPriority.js` | Priority sort for follow-up reminders |
-
-Run tests: `cd backend && npm test`
-
-## Auto-apply safeguards
-
-- Explicit consent (`OFF` / `ASSIST` / `AUTO`)
-- Daily apply cap and minimum match score
-- Domain allowlist and blocked companies
-- Human approval required in assist mode
-- Full audit log (queued, approved, rejected, submitted, blocked)
-
-## UI identity
-
-ApplyFlow uses a **dark slate canvas**, **coral + violet gradients**, a **compact left nav**, and a **horizontal card pipeline** — not HireDesk’s indigo sidebar kanban or ResolveDesk’s warm cream inbox.

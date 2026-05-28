@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 12px;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: 13px;
+  color: #1a2744;
+  background: #faf8f4;
+}
+
+header h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #c45c26;
+}
+
+.sub {
+  margin: 4px 0 12px;
+  color: #5c6b7a;
+  font-size: 11px;
+}
+
+section {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  color: #5c6b7a;
+  margin-bottom: 4px;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='file'] {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border: 1px solid #e8e2d8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #e8e2d8;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button.primary {
+  background: #1d6b7a;
+  color: #fff;
+  border-color: #1d6b7a;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.status {
+  font-size: 11px;
+  color: #5c6b7a;
+  min-height: 2em;
+}
+
+.status.error {
+  color: #c45c26;
+}
+
+.status.ok {
+  color: #1d6b7a;
+}

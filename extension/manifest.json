@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyFlow Copilot",
+  "version": "1.0.0",
+  "description": "Analyze job pages, autofill applications, and download motivation letters.",
+  "permissions": ["activeTab", "storage", "scripting", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "externally_connectable": {
+    "matches": ["http://localhost:5176/*"]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ApplyFlow"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/extract.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/autofill.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

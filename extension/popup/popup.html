@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ApplyFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ApplyFlow</h1>
+      <p class="sub">Active tab assistant</p>
+    </header>
+
+    <section id="auth-section">
+      <label>API token (from web app login)</label>
+      <input id="token" type="password" placeholder="Paste Bearer token" />
+      <button type="button" id="save-token">Save token</button>
+    </section>
+
+    <section>
+      <label>Upload CV (PDF/DOCX)</label>
+      <input id="resume-file" type="file" accept=".pdf,.doc,.docx" />
+      <button type="button" id="upload-cv">Upload CV</button>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="analyze" class="primary">Analyze page</button>
+      <button type="button" id="fill">Fill form</button>
+      <button type="button" id="motivation">Download motivation PDF</button>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

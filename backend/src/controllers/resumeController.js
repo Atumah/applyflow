@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { prisma } from '../config/db.js';
 import { AppError } from '../utils/errors.js';
 import { computeMatchForJob } from '../services/matchService.js';
+import { parseResumeFile } from '../services/resumeParseService.js';
 
 const resumeSchema = z.object({
   title: z.string().min(1),
@@ -60,4 +61,44 @@ export async function updateResume(req, res) {
 export async function matchJob(req, res) {
   const result = await computeMatchForJob(req.userId, req.params.jobId);
   res.json(result);
+}
+
+export async function uploadResume(req, res) {
+  if (!req.file) {
+    throw new AppError('Resume file is required', 400);
+  }
+
+  let parsed;
+  try {
+    parsed = await parseResumeFile(req.file.path, req.file.mimetype);
+  } catch (err) {
+    throw new AppError(err.message || 'Failed to parse resume', 422);
+  }
+
+  const isPrimary = req.body?.isPrimary !== 'false';
+
+  if (isPrimary) {
+    await prisma.resumeProfile.updateMany({
+      where: { userId: req.userId },
+      data: { isPrimary: false },
+    });
+  }
+
+  const resume = await prisma.resumeProfile.create({
+    data: {
+      userId: req.userId,
+      title: parsed.title,
+      summary: parsed.summary,
+      skills: parsed.skills,
+      experienceText: parsed.experienceText,
+      educationText: parsed.educationText,
+      rawText: parsed.rawText,
+      fileName: req.file.originalname,
+      fileMime: req.file.mimetype,
+      filePath: req.file.path,
+      isPrimary,
+    },
+  });
+
+  res.status(201).json({ resume });
 }

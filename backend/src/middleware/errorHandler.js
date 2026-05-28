@@ -10,7 +10,9 @@ export function errorHandler(err, _req, res, _next) {
     return res.status(400).json({ error: 'Validation failed', details: err.flatten() });
   }
   if (err instanceof AppError) {
-    return res.status(err.statusCode).json({ error: err.message });
+    const body = { error: err.message };
+    if (err.code) body.code = err.code;
+    return res.status(err.statusCode).json(body);
   }
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });
